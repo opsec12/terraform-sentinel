@@ -1,0 +1,109 @@
+{
+  "format_version": "1.1",
+  "terraform_version": "1.7.0",
+  "resource_changes": [
+    {
+      "address": "aws_security_group.web_server",
+      "type": "aws_security_group",
+      "name": "web_server",
+      "change": {
+        "actions": ["create"],
+        "after": {
+          "name": "web-server-sg",
+          "description": "Security group for web server",
+          "ingress": [
+            {
+              "from_port": 22,
+              "to_port": 22,
+              "protocol": "tcp",
+              "cidr_blocks": ["0.0.0.0/0"],
+              "ipv6_cidr_blocks": [],
+              "description": "SSH access"
+            },
+            {
+              "from_port": 3389,
+              "to_port": 3389,
+              "protocol": "tcp",
+              "cidr_blocks": ["0.0.0.0/0"],
+              "ipv6_cidr_blocks": [],
+              "description": "RDP access"
+            },
+            {
+              "from_port": 443,
+              "to_port": 443,
+              "protocol": "tcp",
+              "cidr_blocks": ["0.0.0.0/0"],
+              "ipv6_cidr_blocks": [],
+              "description": "HTTPS"
+            }
+          ],
+          "egress": [
+            {
+              "from_port": 0,
+              "to_port": 0,
+              "protocol": "-1",
+              "cidr_blocks": ["0.0.0.0/0"]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "address": "aws_s3_bucket.app_data",
+      "type": "aws_s3_bucket",
+      "name": "app_data",
+      "change": {
+        "actions": ["create"],
+        "after": {
+          "bucket": "my-app-data-bucket",
+          "tags": {
+            "Environment": "production"
+          }
+        }
+      }
+    },
+    {
+      "address": "aws_db_instance.postgres",
+      "type": "aws_db_instance",
+      "name": "postgres",
+      "change": {
+        "actions": ["create"],
+        "after": {
+          "identifier": "prod-postgres",
+          "engine": "postgres",
+          "engine_version": "15.4",
+          "instance_class": "db.t3.medium",
+          "storage_encrypted": false,
+          "username": "admin",
+          "password": "SuperSecret123!"
+        }
+      }
+    },
+    {
+      "address": "aws_iam_policy.deploy_policy",
+      "type": "aws_iam_policy",
+      "name": "deploy_policy",
+      "change": {
+        "actions": ["create"],
+        "after": {
+          "name": "deploy-policy",
+          "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Action\":\"*\",\"Resource\":\"*\"}]}"
+        }
+      }
+    },
+    {
+      "address": "aws_cloudtrail.main",
+      "type": "aws_cloudtrail",
+      "name": "main",
+      "change": {
+        "actions": ["create"],
+        "after": {
+          "name": "main-trail",
+          "s3_bucket_name": "my-cloudtrail-bucket",
+          "enable_log_file_validation": false,
+          "include_global_service_events": true
+        }
+      }
+    }
+  ]
+}
